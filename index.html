@@ -1,0 +1,3508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecomance | Shop Now. Pay Over Time.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --facebook: #1877F2;
+            --telegram: #0088cc;
+            --mpesa: #00A859;
+            --admin: #dc2626;
+            --secondary: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Admin Button */
+        .admin-btn {
+            background-color: var(--admin);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background-color: #b91c1c;
+        }
+        
+        /* Main Content Sections */
+        .main-content {
+            display: block;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        /* Login/Register Sections */
+        .auth-section {
+            min-height: 70vh;
+            padding: 60px 0;
+        }
+        
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .auth-form h2 {
+            margin-bottom: 25px;
+            color: var(--text);
+            text-align: center;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Admin Dashboard */
+        .admin-section {
+            min-height: 80vh;
+            padding: 40px 0;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .admin-header h1 {
+            color: var(--admin);
+            font-size: 2.2rem;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .clients-table-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .table-header h2 {
+            color: var(--text);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 10px 15px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: none;
+            flex: 1;
+            padding: 5px 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-box i {
+            color: var(--text-light);
+        }
+        
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .clients-table th {
+            text-align: left;
+            padding: 15px;
+            background-color: #f8fafc;
+            color: var(--text);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .clients-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .clients-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .client-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .client-action-btn {
+            padding: 8px 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .client-action-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 100%);
+            padding: 80px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-facebook {
+            background-color: var(--facebook);
+            color: white;
+        }
+        
+        .btn-telegram {
+            background-color: var(--telegram);
+            color: white;
+        }
+        
+        .btn-mpesa {
+            background-color: var(--mpesa);
+            color: white;
+        }
+        
+        /* Support Banner */
+        .support-banner {
+            background: linear-gradient(to right, var(--facebook), var(--telegram));
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .support-banner .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .support-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .support-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--text);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        
+        .product-details {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        .product-title:hover {
+            color: var(--primary);
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .loan-option {
+            background-color: #f0f9ff;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .loan-option i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+        
+        .loan-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .loan-subtext {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        /* Cart Section */
+        .cart-section {
+            min-height: 70vh;
+            padding: 40px 0;
+        }
+        
+        .cart-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .cart-empty i {
+            font-size: 4rem;
+            color: var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .cart-empty h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .cart-empty p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+        }
+        
+        .cart-item-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .cart-item-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-loan {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: white;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .quantity {
+            font-weight: 700;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .remove-item {
+            color: var(--error);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .remove-item:hover {
+            background-color: #fef2f2;
+        }
+        
+        .cart-summary {
+            background-color: #f8fafc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+        }
+        
+        .summary-row.total {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            border-bottom: none;
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 2px solid var(--border);
+        }
+        
+        .cart-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        /* M-Pesa Payment Section */
+        .mpesa-section {
+            min-height: 70vh;
+            padding: 40px 0;
+        }
+        
+        .mpesa-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .mpesa-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .mpesa-icon {
+            font-size: 4rem;
+            color: var(--mpesa);
+            margin-bottom: 20px;
+        }
+        
+        .mpesa-header h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .mpesa-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .mpesa-steps {
+            margin-bottom: 40px;
+        }
+        
+        .mpesa-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 15px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--mpesa);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .step-content p {
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .step-content .highlight {
+            background-color: #e0f2fe;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--mpesa);
+            font-weight: 700;
+            color: var(--text);
+            margin-top: 10px;
+        }
+        
+        .payment-details {
+            background-color: #f0f9ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .payment-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .payment-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--mpesa);
+            margin-bottom: 20px;
+        }
+        
+        .payment-phone {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .payment-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Loan Application Section */
+        .loan-section {
+            min-height: 70vh;
+            padding: 40px 0;
+        }
+        
+        .loan-application {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .loan-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .loan-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background-color: var(--border);
+            z-index: 1;
+        }
+        
+        .loan-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number-loan {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--border);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 auto 15px;
+            transition: all 0.3s;
+        }
+        
+        .loan-step.active .step-number-loan {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .loan-step.completed .step-number-loan {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .loan-form-step {
+            display: none;
+        }
+        
+        .loan-form-step.active {
+            display: block;
+        }
+        
+        .registration-fee {
+            background-color: #fffbeb;
+            border: 2px solid var(--warning);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .registration-fee h3 {
+            color: var(--warning);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .registration-fee p {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .fee-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--warning);
+            margin-top: 10px;
+        }
+        
+        /* Social Media Floating Buttons */
+        .social-floating {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+        
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-5px);
+        }
+        
+        .facebook-btn {
+            background-color: var(--facebook);
+        }
+        
+        .telegram-btn {
+            background-color: var(--telegram);
+        }
+        
+        .chat-btn {
+            background-color: var(--primary);
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            cursor: pointer;
+        }
+        
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--text);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--text-light);
+        }
+        
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .trust-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        
+        .trust-line i {
+            color: var(--success);
+        }
+        
+        /* Chat Modal */
+        .chat-modal {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Success Section */
+        .success-section {
+            min-height: 70vh;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background-color: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 30px;
+        }
+        
+        .success-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .success-message {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .notification.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background-color: var(--error);
+        }
+        
+        .notification.warning {
+            background-color: var(--warning);
+        }
+        
+        .notification.info {
+            background-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+        
+        .social-icons .facebook {
+            background-color: var(--facebook);
+        }
+        
+        .social-icons .telegram {
+            background-color: var(--telegram);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .support-banner .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .btn-large {
+                min-width: 100%;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .search-box {
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .clients-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .user-name {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo" id="home-link">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>Ecomance</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-section="home">Home</a>
+                    <a href="#" class="nav-link" data-section="products">Shop</a>
+                    <a href="#" class="nav-link" data-section="loan">Loan Options</a>
+                    <a href="#" class="nav-link" data-section="cart">Cart</a>
+                </div>
+                
+                <div class="user-menu">
+                    <div class="user-info" id="user-info">
+                        <div class="user-avatar" id="user-avatar">?</div>
+                        <div class="user-name" id="user-name">Guest</div>
+                    </div>
+                    <div class="cart-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <button class="admin-btn" id="admin-login-btn">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Support Banner -->
+    <div class="support-banner">
+        <div class="container">
+            <div class="support-text">
+                <i class="fas fa-headset"></i> Need Help? Chat with us on Facebook or Telegram
+            </div>
+            <div class="support-buttons">
+                <a href="https://www.facebook.com/profile.php?id=6157258576596" target="_blank" class="btn btn-facebook btn-small">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://t.me/briayoo008" target="_blank" class="btn btn-telegram btn-small">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Login/Register Section -->
+        <section class="auth-section section-hidden" id="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" id="login-tab">Login</div>
+                        <div class="auth-tab" id="register-tab">Register</div>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div class="auth-form active" id="login-form">
+                        <h2>Welcome Back</h2>
+                        <form id="login-form-element">
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="login-email" placeholder="your.email@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-input" id="login-password" placeholder="Enter your password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                            
+                            <div style="text-align: center; margin-top: 20px; color: #64748b;">
+                                Don't have an account? <a href="#" id="switch-to-register" style="color: #7c3aed; font-weight: 600;">Register here</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Register Form -->
+                    <div class="auth-form" id="register-form">
+                        <h2>Create Account</h2>
+                        <form id="register-form-element">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-input" id="register-firstname" placeholder="John" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-input" id="register-lastname" placeholder="Doe" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="register-email" placeholder="your.email@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" id="register-phone" placeholder="07XX XXX XXX" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-input" id="register-password" placeholder="Create a password" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-input" id="register-confirm-password" placeholder="Confirm your password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                            
+                            <div style="text-align: center; margin-top: 20px; color: #64748b;">
+                                Already have an account? <a href="#" id="switch-to-login" style="color: #7c3aed; font-weight: 600;">Login here</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section class="admin-section section-hidden" id="admin-section">
+            <div class="container">
+                <div class="admin-header">
+                    <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+                    <button class="btn btn-secondary" id="logout-admin">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <div class="admin-stats" id="admin-stats">
+                    <!-- Stats will be populated here -->
+                </div>
+                
+                <div class="clients-table-container">
+                    <div class="table-header">
+                        <h2><i class="fas fa-users"></i> Registered Clients</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="client-search" placeholder="Search clients...">
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="clients-table" id="clients-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Registered</th>
+                                    <th>Orders</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clients-table-body">
+                                <!-- Clients will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="clients-table-container">
+                    <div class="table-header">
+                        <h2><i class="fas fa-file-invoice-dollar"></i> Loan Applications</h2>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="clients-table" id="loans-table">
+                            <thead>
+                                <tr>
+                                    <th>Loan ID</th>
+                                    <th>Client</th>
+                                    <th>Amount</th>
+                                    <th>Fee Paid</th>
+                                    <th>Monthly Payment</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loans-table-body">
+                                <!-- Loans will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="clients-table-container">
+                    <div class="table-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Recent Orders</h2>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="clients-table" id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Client</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- Orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home/Hero Section -->
+        <section class="hero" id="home-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Shop Now. Pay Over Time.</h1>
+                    <p>Get instant access to flexible loan options and split your payments into easy installments. Fast approval, transparent terms, zero stress.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary" id="start-shopping-btn">
+                            <i class="fas fa-shopping-bag"></i>
+                            Start Shopping
+                        </a>
+                        <button id="check-loan-btn" class="btn btn-secondary">
+                            <i class="fas fa-search-dollar"></i>
+                            Check Loan Options
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="section-hidden" id="products-section">
+            <div class="container">
+                <h2 class="section-title">Popular Products</h2>
+                
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be dynamically generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section class="cart-section section-hidden" id="cart-section">
+            <div class="container">
+                <div class="cart-container" id="cart-container">
+                    <!-- Cart will be dynamically generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- M-Pesa Payment Section -->
+        <section class="mpesa-section section-hidden" id="mpesa-section">
+            <div class="container">
+                <div class="mpesa-container">
+                    <div class="mpesa-header">
+                        <div class="mpesa-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h2>Complete Payment via M-Pesa</h2>
+                        <p>Follow these simple steps to complete your purchase</p>
+                    </div>
+                    
+                    <div class="mpesa-steps">
+                        <div class="mpesa-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Go to M-Pesa on Your Phone</h4>
+                                <p>Open your M-Pesa menu on your mobile phone</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mpesa-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Select "Send Money"</h4>
+                                <p>Navigate to "Lipa Na M-Pesa" then select "Send Money"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mpesa-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Enter Payment Details</h4>
+                                <p>Enter the following details:</p>
+                                <div class="highlight">
+                                    Phone Number: <strong>+254797899838</strong><br>
+                                    Amount: <strong id="mpesa-amount">KSh 0.00</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mpesa-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Complete Transaction</h4>
+                                <p>Enter your M-Pesa PIN and confirm the payment</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mpesa-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Confirm Payment</h4>
+                                <p>After payment, take a screenshot of the M-Pesa confirmation message and send it to us via WhatsApp, Facebook, or Telegram for order verification.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details">
+                        <h3>Payment Details</h3>
+                        <div class="payment-amount" id="payment-total">KSh 0.00</div>
+                        <div class="payment-phone">+254797899838</div>
+                        <p>Send the exact amount shown above to this phone number</p>
+                        
+                        <div class="payment-actions">
+                            <button class="btn btn-mpesa btn-large" id="confirm-payment">
+                                <i class="fas fa-check-circle"></i> I've Completed Payment
+                            </button>
+                            <button class="btn btn-secondary btn-large" id="back-to-cart">
+                                <i class="fas fa-arrow-left"></i> Back to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loan Application Section -->
+        <section class="loan-section section-hidden" id="loan-section">
+            <div class="container">
+                <div class="loan-application">
+                    <div class="loan-steps">
+                        <div class="loan-step active" id="step1-indicator">
+                            <div class="step-number-loan">1</div>
+                            <div class="step-title">Loan Details</div>
+                        </div>
+                        <div class="loan-step" id="step2-indicator">
+                            <div class="step-number-loan">2</div>
+                            <div class="step-title">Registration Fee</div>
+                        </div>
+                        <div class="loan-step" id="step3-indicator">
+                            <div class="step-number-loan">3</div>
+                            <div class="step-title">Submit Application</div>
+                        </div>
+                    </div>
+                    
+                    <div class="registration-fee">
+                        <h3><i class="fas fa-exclamation-circle"></i> Important Notice</h3>
+                        <p>All loan applications require a 10% registration fee of the requested loan amount.</p>
+                        <p>This fee is non-refundable and covers administrative costs.</p>
+                        <div class="fee-amount" id="registration-fee-amount">KSh 0.00</div>
+                    </div>
+                    
+                    <form id="loan-application-form">
+                        <!-- Step 1: Loan Details -->
+                        <div class="loan-form-step active" id="loan-step1">
+                            <h2 class="form-title">Loan Application Details</h2>
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-input" id="loan-name" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-input" id="loan-phone" placeholder="07XX XXX XXX" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-input" id="loan-email" placeholder="your.email@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Loan Amount Requested (KSh) *</label>
+                                <input type="number" class="form-input" id="loan-amount" placeholder="Minimum: 1,000" min="1000" max="500000" required>
+                                <small style="color: var(--text-light); display: block; margin-top: 5px;">Minimum loan amount: KSh 1,000</small>
+                            </div>
+                            
+                            <button type="button" class="btn btn-primary" id="next-to-step2">Next: Pay Registration Fee</button>
+                        </div>
+                        
+                        <!-- Step 2: Registration Fee -->
+                        <div class="loan-form-step" id="loan-step2">
+                            <h2 class="form-title">Pay Registration Fee</h2>
+                            
+                            <div class="mpesa-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Pay 10% Registration Fee via M-Pesa</h4>
+                                    <p>Send the registration fee to the following M-Pesa number:</p>
+                                    <div class="highlight">
+                                        Send: <strong id="fee-amount-display">KSh 0.00</strong><br>
+                                        To: <strong>+254797899838</strong><br>
+                                        Reference: <strong>LOAN-REG</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">M-Pesa Transaction Code *</label>
+                                <input type="text" class="form-input" id="mpesa-code" placeholder="Enter the M-Pesa confirmation code (e.g., RFG58HAB2)" required>
+                                <small style="color: var(--text-light); display: block; margin-top: 5px;">Enter the transaction code from your M-Pesa confirmation message</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" id="fee-paid" required> I confirm that I have paid the 10% registration fee
+                                </label>
+                            </div>
+                            
+                            <div class="form-row">
+                                <button type="button" class="btn btn-secondary" id="back-to-step1">Previous</button>
+                                <button type="button" class="btn btn-primary" id="next-to-step3">Next: Review Application</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Review & Submit -->
+                        <div class="loan-form-step" id="loan-step3">
+                            <h2 class="form-title">Review Your Application</h2>
+                            
+                            <div class="summary-row">
+                                <span>Name:</span>
+                                <span id="review-name">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Phone:</span>
+                                <span id="review-phone">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Email:</span>
+                                <span id="review-email">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Loan Amount:</span>
+                                <span id="review-amount">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Registration Fee (10%):</span>
+                                <span id="review-fee">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>M-Pesa Code:</span>
+                                <span id="review-mpesa-code">-</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Monthly Payment (6 months):</span>
+                                <span id="review-monthly">-</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" id="loan-terms" required> I agree to the <a href="#" style="color: var(--primary);">terms and conditions</a>
+                                </label>
+                            </div>
+                            
+                            <div class="form-row">
+                                <button type="button" class="btn btn-secondary" id="back-to-step2">Previous</button>
+                                <button type="submit" class="btn btn-primary" id="submit-loan-application">
+                                    <i class="fas fa-paper-plane"></i> Submit Application
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Section -->
+        <section class="success-section section-hidden" id="success-section">
+            <div class="container">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="success-title" id="success-title">Order Placed Successfully!</h2>
+                <p class="success-message" id="success-message">Your order has been confirmed. You will receive an email with tracking information shortly.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="continue-shopping-btn">
+                        <i class="fas fa-shopping-bag"></i> Continue Shopping
+                    </button>
+                    <button class="btn btn-telegram" id="contact-support-btn">
+                        <i class="fab fa-telegram"></i> Contact Support
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="admin-login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+            </div>
+            <div class="modal-body">
+                <p>Enter admin password to access dashboard</p>
+            </div>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label class="form-label">Admin Password</label>
+                    <input type="password" class="form-input" id="admin-password" placeholder="Enter admin password" required>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-lock"></i> Login as Admin
+                    </button>
+                    <button type="button" id="close-admin-modal" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loan Info Modal -->
+    <div class="modal-overlay" id="loan-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Don't Let Price Stop You</h2>
+            </div>
+            <div class="modal-body">
+                <p>Use our quick loan option to pay in affordable installments. Approval takes minutes — no complicated paperwork.</p>
+            </div>
+            <div class="modal-actions">
+                <button id="apply-loan-btn" class="btn btn-primary">
+                    <i class="fas fa-check-circle"></i> Apply for Loan
+                </button>
+                <button id="close-modal" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            <div class="trust-line">
+                <span><i class="fas fa-lock"></i> Secure</span>
+                <span>•</span>
+                <span><i class="fas fa-bolt"></i> Simple</span>
+                <span>•</span>
+                <span><i class="fas fa-calendar-alt"></i> Flexible Payments</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal-overlay" id="chat-modal">
+        <div class="modal chat-modal">
+            <div class="modal-header">
+                <h2>Need Help? Chat with Us</h2>
+            </div>
+            <div class="modal-body">
+                <p>Choose your preferred platform to chat with our support team</p>
+            </div>
+            <div class="chat-options">
+                <a href="https://www.facebook.com/profile.php?id=6157258576596" target="_blank" class="btn btn-facebook">
+                    <i class="fab fa-facebook-messenger"></i> Chat on Facebook Messenger
+                </a>
+                <a href="https://t.me/briayoo008" target="_blank" class="btn btn-telegram">
+                    <i class="fab fa-telegram"></i> Chat on Telegram
+                </a>
+                <a href="https://wa.me/254797899838" target="_blank" class="btn btn-mpesa">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+            <button id="close-chat-modal" class="btn btn-secondary" style="margin-top: 20px;">
+                <i class="fas fa-times"></i> Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Social Media Floating Buttons -->
+    <div class="social-floating">
+        <a href="https://www.facebook.com/profile.php?id=6157258576596" target="_blank" class="social-btn facebook-btn">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://t.me/briayoo008" target="_blank" class="social-btn telegram-btn">
+            <i class="fab fa-telegram"></i>
+        </a>
+    </div>
+
+    <!-- Chat Button -->
+    <div class="chat-btn" id="chat-button">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Product added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Ecomance</h3>
+                    <p>Making shopping accessible with flexible payment options. No hidden fees, transparent terms, instant approval.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=6157258576596" target="_blank" class="facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://t.me/briayoo008" target="_blank" class="telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="products">Shop All</a></li>
+                        <li><a href="#" class="nav-link" data-section="loan">Loan Options</a></li>
+                        <li><a href="#" class="nav-link" data-section="cart">Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Payment Methods</h3>
+                    <ul>
+                        <li><i class="fas fa-mobile-alt" style="color: #00A859;"></i> M-Pesa: +254797899838</li>
+                        <li><i class="fas fa-credit-card" style="color: #7c3aed;"></i> Credit/Debit Cards</li>
+                        <li><i class="fas fa-hand-holding-usd" style="color: #f59e0b;"></i> Loan Installments</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Support</h3>
+                    <ul>
+                        <li><i class="fab fa-facebook-messenger" style="color: #1877F2;"></i> 
+                            <a href="https://www.facebook.com/profile.php?id=6157258576596" target="_blank">Facebook Messenger</a>
+                        </li>
+                        <li><i class="fab fa-telegram" style="color: #0088cc;"></i> 
+                            <a href="https://t.me/briayoo008" target="_blank">Telegram: @briayoo008</a>
+                        </li>
+                        <li><i class="fab fa-whatsapp" style="color: #00A859;"></i> 
+                            <a href="https://wa.me/254797899838" target="_blank">WhatsApp: +254797899838</a>
+                        </li>
+                        <li><i class="fas fa-phone" style="color: #10b981;"></i> Call: +254797899838</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Ecomance. All rights reserved. Shop Now. Pay Over Time.<br>
+                M-Pesa: +254797899838 | Facebook: Ecomance | Telegram: @briayoo008
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Ecomance Database with User Management
+        const ecomanceDB = {
+            // Initialize databases
+            init: function() {
+                // Initialize users database if not exists
+                if (!localStorage.getItem('ecomance_users')) {
+                    const defaultAdmin = {
+                        id: 1,
+                        firstName: 'Admin',
+                        lastName: 'User',
+                        email: 'admin@ecomance.com',
+                        phone: '+254797899838',
+                        password: 'admin123', // Default admin password
+                        isAdmin: true,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    const defaultUser = {
+                        id: 2,
+                        firstName: 'John',
+                        lastName: 'Doe',
+                        email: 'john@example.com',
+                        phone: '+254712345678',
+                        password: 'password123',
+                        isAdmin: false,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    localStorage.setItem('ecomance_users', JSON.stringify([defaultAdmin, defaultUser]));
+                }
+                
+                // Initialize other databases if not exists
+                if (!localStorage.getItem('ecomance_orders')) {
+                    localStorage.setItem('ecomance_orders', JSON.stringify([]));
+                }
+                
+                if (!localStorage.getItem('ecomance_loans')) {
+                    localStorage.setItem('ecomance_loans', JSON.stringify([]));
+                }
+                
+                if (!localStorage.getItem('ecomance_cart')) {
+                    localStorage.setItem('ecomance_cart', JSON.stringify([]));
+                }
+                
+                if (!localStorage.getItem('ecomance_products')) {
+                    const products = [
+                        {
+                            id: 1,
+                            name: "Premium Wireless Headphones",
+                            price: 12999,
+                            description: "Experience immersive sound with our premium wireless headphones featuring noise cancellation, 30-hour battery life, and premium comfort for all-day listening.",
+                            image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                            category: "Electronics",
+                            monthlyPayment: 2166.50,
+                            installments: 6
+                        },
+                        {
+                            id: 2,
+                            name: "Professional DSLR Camera",
+                            price: 89999,
+                            description: "Capture stunning photos and videos with this professional DSLR camera featuring 24.2MP sensor, 4K video, and interchangeable lenses.",
+                            image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                            category: "Electronics",
+                            monthlyPayment: 14999.83,
+                            installments: 6
+                        },
+                        {
+                            id: 3,
+                            name: "Smart Watch Series 5",
+                            price: 32999,
+                            description: "Stay connected with the latest smart watch featuring health monitoring, GPS, water resistance, and 2-day battery life.",
+                            image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                            category: "Electronics",
+                            monthlyPayment: 5499.83,
+                            installments: 6
+                        },
+                        {
+                            id: 4,
+                            name: "High-Performance Laptop",
+                            price: 129999,
+                            description: "Power through tasks with this high-performance laptop featuring Intel i7 processor, 16GB RAM, 1TB SSD, and dedicated graphics card.",
+                            image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                            category: "Electronics",
+                            monthlyPayment: 21666.50,
+                            installments: 6
+                        },
+                        {
+                            id: 5,
+                            name: "Fitness Tracker Band",
+                            price: 7999,
+                            description: "Monitor your fitness goals with this advanced fitness tracker featuring heart rate monitor, sleep tracking, and smartphone notifications.",
+                            image: "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                            category: "Fitness",
+                            monthlyPayment: 1333.17,
+                            installments: 6
+                        },
+                        {
+                            id: 6,
+                            name: "Wireless Earbuds Pro",
+                            price: 19999,
+                            description: "True wireless earbuds with active noise cancellation, transparency mode, and spatial audio for immersive listening.",
+                            image: "https://images.unsplash.com/photo-1590658165737-15a047b8b5e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                            category: "Electronics",
+                            monthlyPayment: 3333.17,
+                            installments: 6
+                        }
+                    ];
+                    localStorage.setItem('ecomance_products', JSON.stringify(products));
+                }
+                
+                // Initialize current user
+                this.updateUserUI();
+                this.updateCartCount();
+            },
+            
+            // User Management
+            getUsers: function() {
+                return JSON.parse(localStorage.getItem('ecomance_users') || '[]');
+            },
+            
+            saveUsers: function(users) {
+                localStorage.setItem('ecomance_users', JSON.stringify(users));
+            },
+            
+            registerUser: function(userData) {
+                const users = this.getUsers();
+                
+                // Check if email already exists
+                const existingUser = users.find(u => u.email === userData.email);
+                if (existingUser) {
+                    return { success: false, message: 'Email already registered' };
+                }
+                
+                // Create new user
+                const newUser = {
+                    id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                    ...userData,
+                    isAdmin: false,
+                    createdAt: new Date().toISOString(),
+                    orders: 0,
+                    totalSpent: 0,
+                    lastLogin: new Date().toISOString()
+                };
+                
+                users.push(newUser);
+                this.saveUsers(users);
+                
+                // Auto-login the new user
+                this.setCurrentUser(newUser);
+                
+                return { success: true, user: newUser };
+            },
+            
+            loginUser: function(email, password) {
+                const users = this.getUsers();
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (!user) {
+                    return { success: false, message: 'Invalid email or password' };
+                }
+                
+                // Update last login
+                user.lastLogin = new Date().toISOString();
+                this.saveUsers(users);
+                
+                // Set current user
+                this.setCurrentUser(user);
+                
+                return { success: true, user };
+            },
+            
+            getCurrentUser: function() {
+                const userData = localStorage.getItem('ecomance_current_user');
+                return userData ? JSON.parse(userData) : null;
+            },
+            
+            setCurrentUser: function(user) {
+                localStorage.setItem('ecomance_current_user', JSON.stringify(user));
+                this.updateUserUI();
+            },
+            
+            logoutUser: function() {
+                localStorage.removeItem('ecomance_current_user');
+                this.updateUserUI();
+            },
+            
+            isAdminLoggedIn: function() {
+                const user = this.getCurrentUser();
+                return user && user.isAdmin === true;
+            },
+            
+            updateUserUI: function() {
+                const user = this.getCurrentUser();
+                const userAvatar = document.getElementById('user-avatar');
+                const userName = document.getElementById('user-name');
+                const userInfo = document.getElementById('user-info');
+                
+                if (user) {
+                    // Show user initials in avatar
+                    const initials = (user.firstName.charAt(0) + user.lastName.charAt(0)).toUpperCase();
+                    userAvatar.textContent = initials;
+                    userAvatar.style.backgroundColor = this.getAvatarColor(user.id);
+                    
+                    // Show user name
+                    userName.textContent = `${user.firstName} ${user.lastName}`;
+                    
+                    // Make avatar clickable for logout
+                    userInfo.title = 'Click to logout';
+                    userInfo.style.cursor = 'pointer';
+                } else {
+                    // Show guest user
+                    userAvatar.textContent = '?';
+                    userAvatar.style.backgroundColor = '#7c3aed';
+                    userName.textContent = 'Guest';
+                    userInfo.title = 'Click to login';
+                    userInfo.style.cursor = 'pointer';
+                }
+            },
+            
+            getAvatarColor: function(userId) {
+                const colors = ['#7c3aed', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+                return colors[userId % colors.length];
+            },
+            
+            // Get all clients (non-admin users)
+            getAllClients: function() {
+                const users = this.getUsers();
+                return users.filter(user => !user.isAdmin);
+            },
+            
+            // Get client by ID
+            getClientById: function(clientId) {
+                const users = this.getUsers();
+                return users.find(user => user.id === clientId && !user.isAdmin);
+            },
+            
+            // Shopping cart functions
+            getCart: function() {
+                const cart = localStorage.getItem('ecomance_cart');
+                return cart ? JSON.parse(cart) : [];
+            },
+            
+            saveCart: function(cart) {
+                localStorage.setItem('ecomance_cart', JSON.stringify(cart));
+                this.updateCartCount();
+            },
+            
+            addToCart: function(productId, quantity = 1) {
+                const products = this.getProducts();
+                const product = products.find(p => p.id === productId);
+                
+                if (!product) {
+                    this.showNotification('Product not found!', 'error');
+                    return false;
+                }
+                
+                const cart = this.getCart();
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({
+                        id: productId,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        monthlyPayment: product.monthlyPayment,
+                        quantity: quantity
+                    });
+                }
+                
+                this.saveCart(cart);
+                this.showNotification(`${product.name} added to cart!`, 'success');
+                return true;
+            },
+            
+            removeFromCart: function(productId) {
+                const cart = this.getCart();
+                const newCart = cart.filter(item => item.id !== productId);
+                this.saveCart(newCart);
+                this.showNotification('Item removed from cart', 'warning');
+            },
+            
+            updateCartItemQuantity: function(productId, quantity) {
+                const cart = this.getCart();
+                const item = cart.find(item => item.id === productId);
+                
+                if (item) {
+                    if (quantity <= 0) {
+                        this.removeFromCart(productId);
+                    } else {
+                        item.quantity = quantity;
+                        this.saveCart(cart);
+                    }
+                }
+            },
+            
+            getCartTotal: function() {
+                const cart = this.getCart();
+                return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            },
+            
+            clearCart: function() {
+                localStorage.removeItem('ecomance_cart');
+                this.updateCartCount();
+            },
+            
+            updateCartCount: function() {
+                const cart = this.getCart();
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelector('.cart-count').textContent = totalItems;
+            },
+            
+            // Get products
+            getProducts: function() {
+                return JSON.parse(localStorage.getItem('ecomance_products') || '[]');
+            },
+            
+            // Get orders
+            getOrders: function() {
+                return JSON.parse(localStorage.getItem('ecomance_orders') || '[]');
+            },
+            
+            // Get loans
+            getLoans: function() {
+                return JSON.parse(localStorage.getItem('ecomance_loans') || '[]');
+            },
+            
+            // Save order
+            saveOrder: function(orderData) {
+                const orders = this.getOrders();
+                const orderId = 'ORD-' + Date.now().toString().slice(-8);
+                const currentUser = this.getCurrentUser();
+                
+                const order = {
+                    id: orderId,
+                    clientId: currentUser ? currentUser.id : null,
+                    date: new Date().toISOString(),
+                    ...orderData,
+                    items: this.getCart(),
+                    total: this.getCartTotal()
+                };
+                
+                orders.push(order);
+                localStorage.setItem('ecomance_orders', JSON.stringify(orders));
+                
+                // Update user's order count
+                if (currentUser && !currentUser.isAdmin) {
+                    const users = this.getUsers();
+                    const userIndex = users.findIndex(u => u.id === currentUser.id);
+                    if (userIndex !== -1) {
+                        users[userIndex].orders = (users[userIndex].orders || 0) + 1;
+                        users[userIndex].totalSpent = (users[userIndex].totalSpent || 0) + order.total;
+                        this.saveUsers(users);
+                        
+                        // Update current user
+                        if (currentUser.id === users[userIndex].id) {
+                            this.setCurrentUser(users[userIndex]);
+                        }
+                    }
+                }
+                
+                this.clearCart();
+                return orderId;
+            },
+            
+            // Save loan application
+            saveLoanApplication: function(loanData) {
+                const loans = this.getLoans();
+                const loanId = 'LOAN-' + Date.now().toString().slice(-8);
+                const currentUser = this.getCurrentUser();
+                
+                const loan = {
+                    id: loanId,
+                    clientId: currentUser ? currentUser.id : null,
+                    applicationDate: new Date().toISOString(),
+                    ...loanData,
+                    status: 'pending'
+                };
+                
+                loans.push(loan);
+                localStorage.setItem('ecomance_loans', JSON.stringify(loans));
+                return loanId;
+            },
+            
+            // Notification system
+            showNotification: function(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                const notificationText = document.getElementById('notification-text');
+                const icon = notification.querySelector('i');
+                
+                // Set icon based on type
+                if (type === 'error') {
+                    icon.className = 'fas fa-exclamation-circle';
+                } else if (type === 'warning') {
+                    icon.className = 'fas fa-exclamation-triangle';
+                } else if (type === 'info') {
+                    icon.className = 'fas fa-info-circle';
+                } else {
+                    icon.className = 'fas fa-check-circle';
+                }
+                
+                notificationText.textContent = message;
+                notification.className = `notification active ${type}`;
+                
+                setTimeout(() => {
+                    notification.classList.remove('active');
+                }, 3000);
+            },
+            
+            // Format currency
+            formatCurrency: function(amount) {
+                return 'KSh ' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+            },
+            
+            // Format date
+            formatDate: function(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+        };
+
+        // Application State
+        let currentSection = 'home';
+        let currentLoanStep = 1;
+        let currentLoanData = {
+            name: '',
+            phone: '',
+            email: '',
+            amount: 0,
+            registrationFee: 0,
+            mpesaCode: ''
+        };
+
+        // Initialize the application
+        function initApp() {
+            // Initialize database
+            ecomanceDB.init();
+            
+            // Check if user is logged in
+            const currentUser = ecomanceDB.getCurrentUser();
+            if (!currentUser) {
+                // Show auth section for new visitors
+                showSection('auth');
+            } else {
+                // User is logged in, show home
+                showSection('home');
+                renderProducts();
+            }
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Show/hide sections
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(sec => {
+                sec.classList.add('section-hidden');
+            });
+            
+            // Hide modals
+            hideAllModals();
+            
+            // Show selected section
+            const sectionElement = document.getElementById(section + '-section');
+            if (sectionElement) {
+                sectionElement.classList.remove('section-hidden');
+                
+                // Special handling for sections
+                if (section === 'products') {
+                    renderProducts();
+                } else if (section === 'cart') {
+                    renderCart();
+                } else if (section === 'admin') {
+                    // Check if admin is logged in
+                    if (!ecomanceDB.isAdminLoggedIn()) {
+                        ecomanceDB.showNotification('Admin access required', 'error');
+                        showSection('home');
+                        return;
+                    }
+                    loadAdminDashboard();
+                } else if (section === 'loan') {
+                    initLoanApplication();
+                }
+            }
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === section) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update current section
+            currentSection = section;
+        }
+
+        // Show modal
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Hide modal
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Hide all modals
+        function hideAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+        // Render products to the page
+        function renderProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            const products = ecomanceDB.getProducts();
+            
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image" data-id="${product.id}">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title" data-id="${product.id}">${product.name}</h3>
+                        <div class="product-price">${ecomanceDB.formatCurrency(product.price)}</div>
+                        
+                        <div class="loan-option">
+                            <div class="loan-text">
+                                <i class="fas fa-credit-card"></i>
+                                Pay as low as ${ecomanceDB.formatCurrency(product.monthlyPayment)}/month
+                            </div>
+                            <div class="loan-subtext">Split payment into ${product.installments} installments</div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-small add-to-cart-btn" data-id="${product.id}">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-secondary btn-small view-details-btn" data-id="${product.id}">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to product buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    ecomanceDB.addToCart(productId);
+                });
+            });
+            
+            document.querySelectorAll('.view-details-btn, .product-title, .product-image').forEach(element => {
+                element.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    showProductDetails(productId);
+                });
+            });
+        }
+
+        // Show product details (simple version - could be expanded)
+        function showProductDetails(productId) {
+            const products = ecomanceDB.getProducts();
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                ecomanceDB.showNotification(`Viewing ${product.name} - ${ecomanceDB.formatCurrency(product.price)}`, 'info');
+                // In a real app, you would show a detailed product page
+                // For now, just add to cart
+                ecomanceDB.addToCart(productId);
+            }
+        }
+
+        // Render cart page
+        function renderCart() {
+            const cartContainer = document.getElementById('cart-container');
+            const cart = ecomanceDB.getCart();
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Add some products to get started with flexible payments!</p>
+                        <button class="btn btn-primary" id="shop-now-empty">
+                            <i class="fas fa-shopping-bag"></i> Start Shopping
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('shop-now-empty').addEventListener('click', () => {
+                    showSection('products');
+                });
+            } else {
+                let cartHTML = `
+                    <h2 class="form-title">Your Shopping Cart</h2>
+                    <div class="cart-items">
+                `;
+                
+                let subtotal = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    cartHTML += `
+                        <div class="cart-item" data-id="${item.id}">
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <h3 class="cart-item-title">${item.name}</h3>
+                                <div class="cart-item-price">${ecomanceDB.formatCurrency(item.price)}</div>
+                                <div class="cart-item-loan">Or ${ecomanceDB.formatCurrency(item.monthlyPayment)}/month</div>
+                            </div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                                    <span class="quantity">${item.quantity}</span>
+                                    <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                                </div>
+                                <div class="remove-item" data-id="${item.id}">
+                                    <i class="fas fa-trash"></i> Remove
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                const tax = subtotal * 0.16;
+                const shipping = subtotal > 10000 ? 0 : 500;
+                const total = subtotal + tax + shipping;
+                
+                cartHTML += `
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>${ecomanceDB.formatCurrency(subtotal)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>VAT (16%)</span>
+                            <span>${ecomanceDB.formatCurrency(tax)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>${shipping === 0 ? 'FREE' : ecomanceDB.formatCurrency(shipping)}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>${ecomanceDB.formatCurrency(total)}</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn btn-secondary" id="continue-shopping">
+                                <i class="fas fa-arrow-left"></i> Continue Shopping
+                            </button>
+                            <button class="btn btn-primary" id="proceed-checkout">
+                                <i class="fas fa-mobile-alt"></i> Pay with M-Pesa
+                            </button>
+                            <button class="btn btn-telegram" id="apply-loan-cart">
+                                <i class="fas fa-hand-holding-usd"></i> Apply for Loan
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                cartContainer.innerHTML = cartHTML;
+                
+                // Add event listeners
+                document.querySelectorAll('.decrease').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        const cart = ecomanceDB.getCart();
+                        const item = cart.find(item => item.id === productId);
+                        if (item) {
+                            ecomanceDB.updateCartItemQuantity(productId, item.quantity - 1);
+                            renderCart();
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        const cart = ecomanceDB.getCart();
+                        const item = cart.find(item => item.id === productId);
+                        if (item) {
+                            ecomanceDB.updateCartItemQuantity(productId, item.quantity + 1);
+                            renderCart();
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        ecomanceDB.removeFromCart(productId);
+                        renderCart();
+                    });
+                });
+                
+                document.getElementById('continue-shopping').addEventListener('click', () => {
+                    showSection('products');
+                });
+                
+                document.getElementById('proceed-checkout').addEventListener('click', () => {
+                    showMpesaPayment();
+                });
+                
+                document.getElementById('apply-loan-cart').addEventListener('click', () => {
+                    showSection('loan');
+                });
+            }
+        }
+
+        // Show M-Pesa payment page
+        function showMpesaPayment() {
+            const subtotal = ecomanceDB.getCartTotal();
+            const tax = subtotal * 0.16;
+            const shipping = subtotal > 10000 ? 0 : 500;
+            const total = subtotal + tax + shipping;
+            
+            // Update payment amounts
+            document.getElementById('mpesa-amount').textContent = ecomanceDB.formatCurrency(total);
+            document.getElementById('payment-total').textContent = ecomanceDB.formatCurrency(total);
+            
+            showSection('mpesa');
+        }
+
+        // Initialize loan application
+        function initLoanApplication() {
+            // Reset loan data
+            currentLoanData = {
+                name: '',
+                phone: '',
+                email: '',
+                amount: 0,
+                registrationFee: 0,
+                mpesaCode: ''
+            };
+            
+            // Reset form
+            document.getElementById('loan-name').value = '';
+            document.getElementById('loan-phone').value = '';
+            document.getElementById('loan-email').value = '';
+            document.getElementById('loan-amount').value = '';
+            document.getElementById('mpesa-code').value = '';
+            document.getElementById('fee-paid').checked = false;
+            document.getElementById('loan-terms').checked = false;
+            
+            // Set loan step to 1
+            currentLoanStep = 1;
+            updateLoanStepsUI();
+            showLoanStep(1);
+        }
+
+        // Update loan steps UI
+        function updateLoanStepsUI() {
+            // Reset all steps
+            document.querySelectorAll('.loan-step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // Update steps based on current step
+            for (let i = 1; i <= 3; i++) {
+                const stepElement = document.getElementById(`step${i}-indicator`);
+                if (i < currentLoanStep) {
+                    stepElement.classList.add('completed');
+                } else if (i === currentLoanStep) {
+                    stepElement.classList.add('active');
+                }
+            }
+        }
+
+        // Show specific loan step
+        function showLoanStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.loan-form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show current step
+            document.getElementById(`loan-step${stepNumber}`).classList.add('active');
+            
+            // Update step indicators
+            updateLoanStepsUI();
+        }
+
+        // Handle user registration
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('register-firstname').value.trim();
+            const lastName = document.getElementById('register-lastname').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const phone = document.getElementById('register-phone').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // Validation
+            if (!firstName || !lastName) {
+                ecomanceDB.showNotification('Please enter your name', 'error');
+                return;
+            }
+            
+            if (!email || !email.includes('@')) {
+                ecomanceDB.showNotification('Please enter a valid email', 'error');
+                return;
+            }
+            
+            if (!phone || phone.length < 10) {
+                ecomanceDB.showNotification('Please enter a valid phone number', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                ecomanceDB.showNotification('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                ecomanceDB.showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            // Register user
+            const result = ecomanceDB.registerUser({
+                firstName,
+                lastName,
+                email,
+                phone,
+                password
+            });
+            
+            if (result.success) {
+                ecomanceDB.showNotification('Account created successfully!', 'success');
+                showSection('home');
+                renderProducts();
+            } else {
+                ecomanceDB.showNotification(result.message, 'error');
+            }
+        }
+
+        // Handle user login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            // Validation
+            if (!email || !password) {
+                ecomanceDB.showNotification('Please enter email and password', 'error');
+                return;
+            }
+            
+            // Login user
+            const result = ecomanceDB.loginUser(email, password);
+            
+            if (result.success) {
+                ecomanceDB.showNotification(`Welcome back, ${result.user.firstName}!`, 'success');
+                showSection('home');
+                renderProducts();
+            } else {
+                ecomanceDB.showNotification(result.message, 'error');
+            }
+        }
+
+        // Handle admin login
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('admin-password').value;
+            const users = ecomanceDB.getUsers();
+            const adminUser = users.find(u => u.isAdmin && u.password === password);
+            
+            if (adminUser) {
+                ecomanceDB.setCurrentUser(adminUser);
+                ecomanceDB.showNotification('Admin login successful!', 'success');
+                hideModal('admin-login-modal');
+                showSection('admin');
+            } else {
+                ecomanceDB.showNotification('Invalid admin password', 'error');
+            }
+        }
+
+        // Handle user logout
+        function handleLogout() {
+            ecomanceDB.logoutUser();
+            ecomanceDB.showNotification('Logged out successfully', 'info');
+            showSection('auth');
+        }
+
+        // Handle admin logout
+        function handleAdminLogout() {
+            ecomanceDB.logoutUser();
+            ecomanceDB.showNotification('Admin logged out', 'info');
+            showSection('home');
+        }
+
+        // Load admin dashboard data
+        function loadAdminDashboard() {
+            // Load stats
+            const users = ecomanceDB.getAllClients();
+            const orders = ecomanceDB.getOrders();
+            const loans = ecomanceDB.getLoans();
+            const totalRevenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+            
+            // Update stats
+            document.getElementById('admin-stats').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">${users.length}</div>
+                    <div class="stat-label">Total Clients</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-number">${orders.length}</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="stat-number">${loans.length}</div>
+                    <div class="stat-label">Loan Applications</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-number">${ecomanceDB.formatCurrency(totalRevenue)}</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+            `;
+            
+            // Load clients table
+            const clientsTableBody = document.getElementById('clients-table-body');
+            clientsTableBody.innerHTML = '';
+            
+            users.forEach(client => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${client.id}</td>
+                    <td>${client.firstName} ${client.lastName}</td>
+                    <td>${client.email}</td>
+                    <td>${client.phone}</td>
+                    <td>${ecomanceDB.formatDate(client.createdAt)}</td>
+                    <td>${client.orders || 0}</td>
+                    <td><span class="client-status status-active">Active</span></td>
+                    <td>
+                        <button class="client-action-btn" onclick="viewClientDetails(${client.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                clientsTableBody.appendChild(row);
+            });
+            
+            // Load loans table
+            const loansTableBody = document.getElementById('loans-table-body');
+            loansTableBody.innerHTML = '';
+            
+            loans.forEach(loan => {
+                const client = ecomanceDB.getClientById(loan.clientId) || { firstName: 'Unknown', lastName: 'User' };
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${loan.id}</td>
+                    <td>${client.firstName} ${client.lastName}</td>
+                    <td>${ecomanceDB.formatCurrency(loan.amount)}</td>
+                    <td>${ecomanceDB.formatCurrency(loan.registrationFee)}</td>
+                    <td>${ecomanceDB.formatCurrency(loan.monthlyPayment)}</td>
+                    <td><span class="client-status ${loan.status === 'approved' ? 'status-active' : 'status-pending'}">${loan.status || 'Pending'}</span></td>
+                    <td>${ecomanceDB.formatDate(loan.applicationDate)}</td>
+                    <td>
+                        <button class="client-action-btn" onclick="viewLoanDetails('${loan.id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                loansTableBody.appendChild(row);
+            });
+            
+            // Load orders table
+            const ordersTableBody = document.getElementById('orders-table-body');
+            ordersTableBody.innerHTML = '';
+            
+            orders.slice(0, 10).forEach(order => {
+                const client = ecomanceDB.getClientById(order.clientId) || { firstName: 'Guest', lastName: 'Customer' };
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${order.id}</td>
+                    <td>${client.firstName} ${client.lastName}</td>
+                    <td>${order.items ? order.items.length : 0} items</td>
+                    <td>${ecomanceDB.formatCurrency(order.total)}</td>
+                    <td>${order.paymentMethod || 'M-Pesa'}</td>
+                    <td><span class="client-status status-active">Completed</span></td>
+                    <td>${ecomanceDB.formatDate(order.date)}</td>
+                    <td>
+                        <button class="client-action-btn" onclick="viewOrderDetails('${order.id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                ordersTableBody.appendChild(row);
+            });
+            
+            // Setup search functionality
+            document.getElementById('client-search').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const rows = document.querySelectorAll('#clients-table-body tr');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+
+        // View client details (for admin)
+        window.viewClientDetails = function(clientId) {
+            const client = ecomanceDB.getClientById(clientId);
+            if (client) {
+                const details = `
+                    Client ID: #${client.id}
+                    Name: ${client.firstName} ${client.lastName}
+                    Email: ${client.email}
+                    Phone: ${client.phone}
+                    Registered: ${ecomanceDB.formatDate(client.createdAt)}
+                    Last Login: ${client.lastLogin ? ecomanceDB.formatDate(client.lastLogin) : 'Never'}
+                    Total Orders: ${client.orders || 0}
+                    Total Spent: ${ecomanceDB.formatCurrency(client.totalSpent || 0)}
+                `;
+                
+                alert('Client Details:\n\n' + details);
+            }
+        };
+
+        // View loan details (for admin)
+        window.viewLoanDetails = function(loanId) {
+            const loans = ecomanceDB.getLoans();
+            const loan = loans.find(l => l.id === loanId);
+            
+            if (loan) {
+                const client = ecomanceDB.getClientById(loan.clientId) || { firstName: 'Unknown', lastName: 'User' };
+                const details = `
+                    Loan ID: ${loan.id}
+                    Client: ${client.firstName} ${client.lastName}
+                    Loan Amount: ${ecomanceDB.formatCurrency(loan.amount)}
+                    Registration Fee: ${ecomanceDB.formatCurrency(loan.registrationFee)}
+                    Monthly Payment: ${ecomanceDB.formatCurrency(loan.monthlyPayment)}
+                    M-Pesa Code: ${loan.mpesaCode || 'N/A'}
+                    Status: ${loan.status || 'Pending'}
+                    Application Date: ${ecomanceDB.formatDate(loan.applicationDate)}
+                    Client Email: ${client.email || 'N/A'}
+                    Client Phone: ${client.phone || 'N/A'}
+                `;
+                
+                alert('Loan Application Details:\n\n' + details);
+            }
+        };
+
+        // View order details (for admin)
+        window.viewOrderDetails = function(orderId) {
+            const orders = ecomanceDB.getOrders();
+            const order = orders.find(o => o.id === orderId);
+            
+            if (order) {
+                const client = ecomanceDB.getClientById(order.clientId) || { firstName: 'Guest', lastName: 'Customer' };
+                const items = order.items || [];
+                const itemsList = items.map(item => `  - ${item.name} x${item.quantity}: ${ecomanceDB.formatCurrency(item.price * item.quantity)}`).join('\n');
+                
+                const details = `
+                    Order ID: ${order.id}
+                    Client: ${client.firstName} ${client.lastName}
+                    Payment Method: ${order.paymentMethod || 'M-Pesa'}
+                    M-Pesa Code: ${order.mpesaCode || 'N/A'}
+                    Total Amount: ${ecomanceDB.formatCurrency(order.total)}
+                    Order Date: ${ecomanceDB.formatDate(order.date)}
+                    
+                    Items:
+                    ${itemsList}
+                    
+                    Customer Contact:
+                    Email: ${client.email || 'N/A'}
+                    Phone: ${client.phone || 'N/A'}
+                `;
+                
+                alert('Order Details:\n\n' + details);
+            }
+        };
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // User menu click
+            document.getElementById('user-info').addEventListener('click', function() {
+                const currentUser = ecomanceDB.getCurrentUser();
+                if (currentUser) {
+                    handleLogout();
+                } else {
+                    showSection('auth');
+                }
+            });
+            
+            // Admin login button
+            document.getElementById('admin-login-btn').addEventListener('click', function() {
+                showModal('admin-login-modal');
+            });
+            
+            // Close admin modal
+            document.getElementById('close-admin-modal').addEventListener('click', function() {
+                hideModal('admin-login-modal');
+            });
+            
+            // Admin logout
+            document.getElementById('logout-admin').addEventListener('click', function() {
+                handleAdminLogout();
+            });
+            
+            // Auth tabs
+            document.getElementById('login-tab').addEventListener('click', function() {
+                document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('login-form').classList.add('active');
+            });
+            
+            document.getElementById('register-tab').addEventListener('click', function() {
+                document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('register-form').classList.add('active');
+            });
+            
+            // Switch between login/register
+            document.getElementById('switch-to-register').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('register-tab').click();
+            });
+            
+            document.getElementById('switch-to-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('login-tab').click();
+            });
+            
+            // Form submissions
+            document.getElementById('register-form-element').addEventListener('submit', handleRegister);
+            document.getElementById('login-form-element').addEventListener('submit', handleLogin);
+            document.getElementById('admin-login-form').addEventListener('submit', handleAdminLogin);
+            
+            // Check loan button
+            document.getElementById('check-loan-btn').addEventListener('click', function() {
+                const currentUser = ecomanceDB.getCurrentUser();
+                if (!currentUser) {
+                    ecomanceDB.showNotification('Please login first', 'warning');
+                    showSection('auth');
+                    return;
+                }
+                showModal('loan-modal');
+            });
+            
+            // Apply loan button in modal
+            document.getElementById('apply-loan-btn').addEventListener('click', function() {
+                const currentUser = ecomanceDB.getCurrentUser();
+                if (!currentUser) {
+                    ecomanceDB.showNotification('Please login first', 'warning');
+                    showSection('auth');
+                    hideModal('loan-modal');
+                    return;
+                }
+                hideModal('loan-modal');
+                showSection('loan');
+            });
+            
+            // Close modal button
+            document.getElementById('close-modal').addEventListener('click', function() {
+                hideModal('loan-modal');
+            });
+            
+            // Chat button
+            document.getElementById('chat-button').addEventListener('click', function() {
+                showModal('chat-modal');
+            });
+            
+            // Close chat modal
+            document.getElementById('close-chat-modal').addEventListener('click', function() {
+                hideModal('chat-modal');
+            });
+            
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const currentUser = ecomanceDB.getCurrentUser();
+                    
+                    if (!currentUser) {
+                        ecomanceDB.showNotification('Please login first', 'warning');
+                        showSection('auth');
+                        return;
+                    }
+                    
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+            
+            // Home link
+            document.getElementById('home-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('home');
+            });
+            
+            // Start shopping button
+            document.getElementById('start-shopping-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                const currentUser = ecomanceDB.getCurrentUser();
+                
+                if (!currentUser) {
+                    ecomanceDB.showNotification('Please login first', 'warning');
+                    showSection('auth');
+                    return;
+                }
+                
+                showSection('products');
+            });
+            
+            // Cart icon
+            document.getElementById('cart-icon').addEventListener('click', function() {
+                const currentUser = ecomanceDB.getCurrentUser();
+                if (!currentUser) {
+                    ecomanceDB.showNotification('Please login first', 'warning');
+                    showSection('auth');
+                    return;
+                }
+                showSection('cart');
+            });
+            
+            // Loan application navigation
+            document.getElementById('next-to-step2').addEventListener('click', function() {
+                const name = document.getElementById('loan-name').value.trim();
+                const phone = document.getElementById('loan-phone').value.trim();
+                const email = document.getElementById('loan-email').value.trim();
+                const amount = parseFloat(document.getElementById('loan-amount').value);
+                
+                // Validation
+                if (!name || !phone || !email || !amount || amount < 1000) {
+                    ecomanceDB.showNotification('Please fill all fields correctly. Minimum loan is KSh 1,000', 'error');
+                    return;
+                }
+                
+                currentLoanData.name = name;
+                currentLoanData.phone = phone;
+                currentLoanData.email = email;
+                currentLoanData.amount = amount;
+                currentLoanData.registrationFee = amount * 0.10;
+                
+                // Update registration fee display
+                document.getElementById('registration-fee-amount').textContent = ecomanceDB.formatCurrency(currentLoanData.registrationFee);
+                document.getElementById('fee-amount-display').textContent = ecomanceDB.formatCurrency(currentLoanData.registrationFee);
+                
+                currentLoanStep = 2;
+                showLoanStep(2);
+            });
+            
+            document.getElementById('back-to-step1').addEventListener('click', function() {
+                currentLoanStep = 1;
+                showLoanStep(1);
+            });
+            
+            document.getElementById('next-to-step3').addEventListener('click', function() {
+                const mpesaCode = document.getElementById('mpesa-code').value.trim();
+                const feePaid = document.getElementById('fee-paid').checked;
+                
+                if (!mpesaCode) {
+                    ecomanceDB.showNotification('Please enter your M-Pesa transaction code', 'error');
+                    return;
+                }
+                
+                if (!feePaid) {
+                    ecomanceDB.showNotification('Please confirm that you have paid the registration fee', 'error');
+                    return;
+                }
+                
+                currentLoanData.mpesaCode = mpesaCode;
+                
+                // Update review section
+                document.getElementById('review-name').textContent = currentLoanData.name;
+                document.getElementById('review-phone').textContent = currentLoanData.phone;
+                document.getElementById('review-email').textContent = currentLoanData.email;
+                document.getElementById('review-amount').textContent = ecomanceDB.formatCurrency(currentLoanData.amount);
+                document.getElementById('review-fee').textContent = ecomanceDB.formatCurrency(currentLoanData.registrationFee);
+                document.getElementById('review-mpesa-code').textContent = currentLoanData.mpesaCode;
+                
+                // Calculate monthly payment (loan + 20% interest over 6 months)
+                const totalWithInterest = currentLoanData.amount * 1.20;
+                const monthlyPayment = totalWithInterest / 6;
+                document.getElementById('review-monthly').textContent = ecomanceDB.formatCurrency(monthlyPayment);
+                
+                currentLoanStep = 3;
+                showLoanStep(3);
+            });
+            
+            document.getElementById('back-to-step2').addEventListener('click', function() {
+                currentLoanStep = 2;
+                showLoanStep(2);
+            });
+            
+            // Loan form submission
+            document.getElementById('loan-application-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!document.getElementById('loan-terms').checked) {
+                    ecomanceDB.showNotification('Please agree to the terms and conditions', 'error');
+                    return;
+                }
+                
+                // Calculate monthly payment
+                const totalWithInterest = currentLoanData.amount * 1.20;
+                const monthlyPayment = totalWithInterest / 6;
+                
+                // Prepare loan data
+                const loanData = {
+                    ...currentLoanData,
+                    monthlyPayment: monthlyPayment,
+                    totalWithInterest: totalWithInterest
+                };
+                
+                // Submit to database
+                const loanId = ecomanceDB.saveLoanApplication(loanData);
+                
+                // Show success message
+                document.getElementById('success-title').textContent = 'Loan Application Submitted!';
+                document.getElementById('success-message').innerHTML = `
+                    Your loan application #${loanId} has been received.<br>
+                    <strong>Registration fee of ${ecomanceDB.formatCurrency(currentLoanData.registrationFee)} received.</strong><br><br>
+                    We will review your application and contact you within 24 hours.<br>
+                    For any queries, contact us via:<br>
+                    📱 WhatsApp: +254797899838<br>
+                    📘 Facebook: Ecomance<br>
+                    📲 Telegram: @briayoo008
+                `;
+                
+                // Reset loan form
+                initLoanApplication();
+                
+                // Show success section
+                showSection('success');
+            });
+            
+            // M-Pesa payment confirmation
+            document.getElementById('confirm-payment').addEventListener('click', function() {
+                const currentUser = ecomanceDB.getCurrentUser();
+                const cart = ecomanceDB.getCart();
+                
+                if (cart.length === 0) {
+                    ecomanceDB.showNotification('Your cart is empty', 'error');
+                    return;
+                }
+                
+                // Create order
+                const orderData = {
+                    paymentMethod: 'M-Pesa',
+                    mpesaCode: 'MPESA-' + Date.now().toString().slice(-6),
+                    status: 'pending'
+                };
+                
+                const orderId = ecomanceDB.saveOrder(orderData);
+                
+                // Show success message
+                document.getElementById('success-title').textContent = 'Payment Successful!';
+                document.getElementById('success-message').innerHTML = `
+                    Your order #${orderId} has been confirmed.<br>
+                    <strong>Please send your M-Pesa confirmation screenshot to:</strong><br>
+                    📱 WhatsApp: +254797899838<br>
+                    📘 Facebook: Ecomance<br>
+                    📲 Telegram: @briayoo008<br><br>
+                    We will process your order once we verify your payment.
+                `;
+                
+                showSection('success');
+            });
+            
+            // Back to cart from M-Pesa
+            document.getElementById('back-to-cart').addEventListener('click', function() {
+                showSection('cart');
+            });
+            
+            // Continue shopping from success page
+            document.getElementById('continue-shopping-btn').addEventListener('click', function() {
+                showSection('products');
+            });
+            
+            // Contact support from success page
+            document.getElementById('contact-support-btn').addEventListener('click', function() {
+                showModal('chat-modal');
+            });
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
